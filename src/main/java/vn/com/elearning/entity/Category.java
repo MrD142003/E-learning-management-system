@@ -15,7 +15,7 @@ public class Category {
 
     int idCategory;
 
-    @Column(name= "category", unique = false, nullable = false, columnDefinition = "VARCHAR(100)")
+    @Column(name= "category", unique = true, nullable = false, columnDefinition = "VARCHAR(100)")
     String category;
 
     @Column(name= "detail_category", unique = false, nullable = false, columnDefinition = "VARCHAR(100)")

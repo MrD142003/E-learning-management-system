@@ -8,7 +8,6 @@ import vn.com.elearning.entity.Category;
 import java.util.List;
 
 @Repository
-
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
     @Query("FROM Category WHERE detailCategory= :detailCategory")
     List<Category> getDetailCategoryBy(String detailCategory);
