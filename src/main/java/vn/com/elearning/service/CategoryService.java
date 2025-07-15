@@ -18,6 +18,9 @@ public class CategoryService {
         return categoryRepository.findAll();
     }
 
+    public List<Category> findByCategoryName(String category) {
+        return categoryRepository.getDetailCategoryBy(category);
+    }
     public List<Category> findByDetailCategory(String detailCategory) {
         return categoryRepository.getDetailCategoryBy(detailCategory);
     }
