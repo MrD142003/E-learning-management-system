@@ -6,8 +6,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import vn.com.elearning.dto.StudentCreateDTO;
 import vn.com.elearning.dto.StudentDTO;
+import vn.com.elearning.entity.Courses;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.entity.Subject;
+import vn.com.elearning.service.CourseService;
 import vn.com.elearning.service.StudentService;
 import vn.com.elearning.service.SubjectService;
 
@@ -23,6 +25,8 @@ public class StudentSubjectController {
     SubjectService subjectService;
     @Autowired
     StudentService studentService;
+    @Autowired
+    private CourseService courseService;
 
     @GetMapping("student/{subject_id}")
     public ResponseEntity<?> getListStudentBySubjectId (@PathVariable int subject_id) {
@@ -48,7 +52,15 @@ public class StudentSubjectController {
     @DeleteMapping("student/{student_id}/{subject_id}")
     public ResponseEntity<?> deleteStudentBySubjectId (@PathVariable int student_id,
                                                        @PathVariable int subject_id) {
+        Optional<Subject> subjectOptional = subjectService.findById(subject_id);
+        List<Student> students = new ArrayList<>();
+        students =  subjectOptional.get().getStudents();
 
-        return null;
+        students.forEach(student -> {
+            if (student.getId() == student_id) {
+                Optional<Student> optionalStudent = studentService.findById(student_id);
+            }
+        });
+         return new ResponseEntity<>("Delete Successful", HttpStatus.OK);
     }
 }
