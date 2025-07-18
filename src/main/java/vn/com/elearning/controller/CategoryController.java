@@ -9,39 +9,31 @@ import vn.com.elearning.service.CategoryService;
 import java.util.List;
 
 @RestController
-@RequestMapping("category")
+@RequestMapping("categories")
 public class CategoryController {
     @Autowired
     private CategoryService categoryService;
-    @PostMapping("createCategory")
+    @PostMapping()
     public ResponseEntity<?> createCategory(@RequestBody CategoryCreateDTO categoryCreateDTO) {
-        if (categoryCreateDTO.getCategory().equals("")) {
+        if (categoryCreateDTO.getCategoryName().equals("")) {
             return new ResponseEntity<>("Ten ko duoc de trong!", HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(categoryCreateDTO, HttpStatus.CREATED);
     }
+
     @GetMapping
     public ResponseEntity<?> getAll() {
         List<Category> categories = categoryService.getAll();
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
-    @GetMapping("nameCategory")
-    public ResponseEntity<?> getByNameCategory(@RequestParam(required = false, defaultValue = "") String category) {
+
+    @GetMapping("search")
+    public ResponseEntity<?> getByName(@RequestParam(required = false, defaultValue = "") String category) {
         List<Category> categories;
         if (category.isEmpty()) {
             categories = categoryService.getAll();
         } else {
-            categories = categoryService.findByCategoryName(category);
-        }
-        return new ResponseEntity<>(categories, HttpStatus.OK);
-    }
-    @GetMapping("detailCategory")
-    public ResponseEntity<?> getByDetailCategory(@RequestParam(required = false, defaultValue = "") String detailCategory) {
-        List<Category> categories;
-        if (detailCategory.isEmpty()) {
-            categories = categoryService.getAll();
-        } else {
-            categories = categoryService.findByDetailCategory(detailCategory);
+            categories = categoryService.getByName(category);
         }
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }

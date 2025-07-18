@@ -7,7 +7,7 @@ import lombok.experimental.FieldDefaults;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CategoryCreateDTO {
-    String category;
-    String detailCategory;
-    int idCategory;
+
+    String categoryName;
+
 }

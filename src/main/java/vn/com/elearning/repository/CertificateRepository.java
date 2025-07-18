@@ -7,9 +7,8 @@ import java.util.List;
 
 @Repository
 public interface CertificateRepository extends JpaRepository<Certificate, Integer> {
-    @Query("FROM Certificate WHERE certificate = :certificate")
-    List<Certificate> getCertificateBy(String certificate);
 
-    @Query("FROM Certificate WHERE detailCertificate = :detailCertificate")
-    List<Certificate> getDetailCertificateBy(String detailCertificate);
+    @Query("FROM Certificate WHERE certificateName = :certificateName")
+    List<Certificate> getByName(String certificateName);
+
 }
