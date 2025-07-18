@@ -43,7 +43,7 @@ public class StudentController {
        });
        return ResponseEntity.ok(studentDTOS);
     }
-    @GetMapping("getByFullName")
+    @GetMapping()
     public ResponseEntity<?> getByFullName(@RequestParam(required = false, defaultValue = "") String fullName) {
         List<Student> students = studentService.getByFullName(fullName);
         if (students.isEmpty()) {
@@ -65,11 +65,10 @@ public class StudentController {
             studentDTO.setSubjectName(subjectNames);
             studentDTOS.add(studentDTO);
         });
-
         return ResponseEntity.ok(studentDTOS);
 
     }
-    @GetMapping("getById/{id}")
+    @GetMapping("{id}")
     public ResponseEntity<?> getById(@PathVariable Integer id) {
         Optional<Student> student = studentService.findById(id);
         if (student.isEmpty()) {

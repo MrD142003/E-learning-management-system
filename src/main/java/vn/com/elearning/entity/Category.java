@@ -13,16 +13,10 @@ public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    int idCategory;
+    int id;
 
-    @Column(name= "category", unique = true, nullable = false, columnDefinition = "VARCHAR(100)")
+    @Column(name= "category_name", unique = true, nullable = false, columnDefinition = "VARCHAR(100)")
     String category;
-
-    @Column(name= "detail_category", unique = false, nullable = false, columnDefinition = "VARCHAR(100)")
-    String detailCategory;
-
-
-
 
 }
 

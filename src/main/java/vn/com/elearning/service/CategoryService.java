@@ -13,15 +13,14 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CategoryService {
     @Autowired
-    CategoryRepository categoryRepository;
+    CategoryRepository categoryRepo;
+
     public List<Category> getAll() {
-        return categoryRepository.findAll();
+        return categoryRepo.findAll();
     }
 
-    public List<Category> findByCategoryName(String category) {
-        return categoryRepository.getDetailCategoryBy(category);
+    public List<Category> getByCategoryName(String categoryName) {
+        return categoryRepo.getByName(categoryName);
     }
-    public List<Category> findByDetailCategory(String detailCategory) {
-        return categoryRepository.getDetailCategoryBy(detailCategory);
-    }
+
 }

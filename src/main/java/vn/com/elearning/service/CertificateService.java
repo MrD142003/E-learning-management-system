@@ -9,18 +9,15 @@ import java.util.List;
 @Service
 public class CertificateService {
     @Autowired
-    private CertificateRepository certificateRepository;
+    private CertificateRepository certificateRepo;
 
     public List<Certificate> getAll() {
-        return certificateRepository.findAll();
+        return certificateRepo.findAll();
     }
 
-    public List<Certificate> findByCertificateName (String certificate) {
-        return certificateRepository.getCertificateBy(certificate);
+    public List<Certificate> getByName(String certificateName) {
+        return certificateRepo.getByName(certificateName);
     }
 
-    public List<Certificate> findByDetailCertificate(String detailCertificate) {
-        return  certificateRepository.getDetailCertificateBy(detailCertificate);
-    }
 
 }
