@@ -29,9 +29,9 @@ public class StudentSubjectController {
     private CourseService courseService;
 
     @GetMapping("student/{subject_id}")
-    public ResponseEntity<?> getListStudentBySubjectId (@PathVariable int subject_id) {
+    public ResponseEntity<?> getListStudentBySubjectId (@PathVariable int subjectId) {
         List<Student> students = new ArrayList<>();
-        Optional<Subject> optionalSubject = subjectService.findById(subject_id);
+        Optional<Subject> optionalSubject = subjectService.findById(subjectId);
         if (optionalSubject.isEmpty()) {
             return new ResponseEntity<>("Subject Id not exist",HttpStatus.NOT_FOUND);
         }
@@ -50,15 +50,15 @@ public class StudentSubjectController {
     }
 
     @DeleteMapping("student/{student_id}/{subject_id}")
-    public ResponseEntity<?> deleteStudentBySubjectId (@PathVariable int student_id,
-                                                       @PathVariable int subject_id) {
-        Optional<Subject> subjectOptional = subjectService.findById(subject_id);
+    public ResponseEntity<?> deleteStudentBySubjectId (@PathVariable int studentId,
+                                                       @PathVariable int subjectId) {
+        Optional<Subject> subjectOptional = subjectService.findById(subjectId);
         List<Student> students = new ArrayList<>();
         students =  subjectOptional.get().getStudents();
 
         students.forEach(student -> {
-            if (student.getId() == student_id) {
-                Optional<Student> optionalStudent = studentService.findById(student_id);
+            if (student.getId() == studentId) {
+                Optional<Student> optionalStudent = studentService.findById(studentId);
             }
         });
          return new ResponseEntity<>("Delete Successful", HttpStatus.OK);
