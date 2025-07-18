@@ -24,10 +24,13 @@ public class StudentSubjectController {
     public ResponseEntity<?> getListStudentBySubjectId (@PathVariable int subjectId) {
         List<Student> students = new ArrayList<>();
         Optional<Subject> optionalSubject = subjectService.findById(subjectId);
+        List<String> subjectNames = new ArrayList<>();
         if (optionalSubject.isEmpty()) {
             return new ResponseEntity<>("Subject Id not exist",HttpStatus.NOT_FOUND);
         }
+
         Subject subject = optionalSubject.get();
+        subjectNames.add(subject.getSubjectName());
         students = subject.getStudents();
         List<StudentDTO> returnList = new ArrayList<>();
 
@@ -38,6 +41,7 @@ public class StudentSubjectController {
             studentDTO.setEmail(student.getEmail());
             studentDTO.setIsActive(student.isActive());
             studentDTO.setUsername(student.getUsername());
+            studentDTO.setSubjectName(subjectNames);
             returnList.add(studentDTO);
         });
         return new ResponseEntity<>(returnList, HttpStatus.OK);

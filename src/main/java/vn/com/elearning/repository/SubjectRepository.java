@@ -24,4 +24,5 @@ public interface SubjectRepository extends JpaRepository<Subject, Integer> {
     public List<Subject> findAll();
 
     public Optional<Subject> findById(int id);
+
 }

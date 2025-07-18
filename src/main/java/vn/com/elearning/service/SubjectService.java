@@ -40,4 +40,6 @@ public class SubjectService {
     public Optional<Subject> findById(Integer id) {
         return subjectRepository.findById(id);
     }
+
+    
 }

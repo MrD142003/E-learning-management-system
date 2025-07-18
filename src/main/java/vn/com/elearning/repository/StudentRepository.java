@@ -6,7 +6,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import vn.com.elearning.entity.Student;
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Integer> {
@@ -17,9 +16,4 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
     List<Student> findByFullName(@Param("fullName") String fullName);
 
     List<Student> findByFullNameStartingWithIgnoreCase(String fullName);
-
-    Optional<Student> findByUsername(String username);
-
-    Optional<Student> findByEmail(String email);
-
 }

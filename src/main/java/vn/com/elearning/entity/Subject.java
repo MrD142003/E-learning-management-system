@@ -17,7 +17,7 @@ public class Subject {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;
 
-    @Column(name = "subject_name", unique = true, nullable = false, columnDefinition = "VARCHAR(100)")
+    @Column(name = "subject_name",unique = true,nullable = false,columnDefinition = "VARCHAR(100)")
     String subjectName;
 
     @ManyToMany
