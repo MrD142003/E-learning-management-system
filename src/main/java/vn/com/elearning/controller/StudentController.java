@@ -1,28 +1,37 @@
 package vn.com.elearning.controller;
 
+import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import vn.com.elearning.dto.StudentCreateDTO;
 import vn.com.elearning.dto.StudentUpdateDTO;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.service.StudentService;
 
+import vn.com.elearning.dto.StudentDTO;
+import vn.com.elearning.entity.ClassEntity;
+import vn.com.elearning.entity.Student;
+import vn.com.elearning.service.StudentService;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("students")
-@FieldDefaults(level = lombok.AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StudentController {
+
     @Autowired
     StudentService studentService;
 
-    @GetMapping
+    @GetMapping("{name}")
     public ResponseEntity<List<Student>> getAllStudent(){
-        List<Student> students = studentService.getAllStudents();
+        List<Student> students = studentService.getAll();
         return new ResponseEntity<>(students, HttpStatus.OK);
     }
 
@@ -103,5 +112,77 @@ public class StudentController {
         studentService.saveStudent(student);
 
         return new ResponseEntity<>("Updated Successfully", HttpStatus.OK);
+    }
+
+    //branch-hung
+    @GetMapping
+    public ResponseEntity<?> getAll() {
+        List<Student> students = studentService.getAll();
+        List<StudentDTO> studentDTOS = new ArrayList<>();
+       students.forEach(student -> {
+            StudentDTO studentDTO = new StudentDTO();
+            studentDTO.setId(student.getId());
+            studentDTO.setFullName(student.getFullName());
+
+           List<ClassEntity> classEntities = student.getClassEntities();
+           List<String> classNames = new ArrayList<>();
+           if (classEntities != null) {
+               classEntities.forEach(classEntity -> {
+                   classNames.add(classEntity.getClassName());
+               });
+           }
+           studentDTO.setClassEntityName(classNames);
+           studentDTOS.add(studentDTO);
+       });
+       return ResponseEntity.ok(studentDTOS);
+    }
+    @GetMapping("getByFullName")
+    public ResponseEntity<?> getByFullName(@RequestParam(required = false, defaultValue = "") String fullName) {
+        List<Student> students = studentService.getByFullName(fullName);
+        if (students.isEmpty()) {
+            return new ResponseEntity<>("Khong tim thay sinh vien co ten: " + fullName, HttpStatus.BAD_REQUEST);
+        }
+        List<StudentDTO> studentDTOS = new ArrayList<>();
+        students.forEach(student -> {
+            StudentDTO studentDTO = new StudentDTO();
+            studentDTO.setId(student.getId());
+            studentDTO.setFullName(student.getFullName());
+
+            List<ClassEntity> classEntities = student.getClassEntities();
+            List<String> classNames = new ArrayList<>();
+            if (classEntities != null) {
+                classEntities.forEach(classEntity -> {
+                    classNames.add(classEntity.getClassName());
+                });
+            }
+            studentDTO.setClassEntityName(classNames);
+            studentDTOS.add(studentDTO);
+        });
+
+        return ResponseEntity.ok(studentDTOS);
+
+    }
+    @GetMapping("getById/{id}")
+    public ResponseEntity<?> getById(@PathVariable Integer id) {
+        Optional<Student> student = studentService.findById(id);
+        if (student.isEmpty()) {
+            return new ResponseEntity<>("Không tìm thấy sinh viên có ID: " + id, HttpStatus.BAD_REQUEST);
+        }
+        StudentDTO studentDTO = new StudentDTO();
+        studentDTO.setId(student.get().getId());
+        studentDTO.setFullName(student.get().getFullName());
+
+        List<ClassEntity> classEntities = student.get().getClassEntities();
+        List<String> classNames = new ArrayList<>();
+
+        if (classEntities != null) {
+            classEntities.forEach(classEntity -> {
+                classNames.add(classEntity.getClassName());
+            });
+        }
+        studentDTO.setClassEntityName(classNames);
+
+        return ResponseEntity.ok(studentDTO);
+
     }
 }

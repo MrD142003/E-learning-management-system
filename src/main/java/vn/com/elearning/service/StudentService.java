@@ -1,5 +1,7 @@
 package vn.com.elearning.service;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import vn.com.elearning.entity.Student;
@@ -9,40 +11,45 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StudentService {
     @Autowired
-    StudentRepository studentRepo;
+    StudentRepository studentRepository;
 
-    public List<Student> getAllStudents() {
-        return studentRepo.findAll();
+    public List<Student> getAll() {
+        return studentRepository.findAll();
     }
 
+    public List<Student> getByFullName(String fullName) {
+        return studentRepository.getByFullName(fullName);
+    }
+
+    public Optional<Student> findById(Integer id) {
+        return studentRepository.findById(id);
+    }
 
     public Optional<Student> getDataById (int id) {
-        return studentRepo.findById(id);
+        return studentRepository.findById(id);
     }
     //not used
-    public List<Student> findByName(String fullName) {
-        return studentRepo.findByName(fullName);
-    }
 
     public Optional<Student> findByUsername(String username) {
-        return studentRepo.findByUsername(username);
+        return studentRepository.findByUsername(username);
     }
 
     public Optional<Student> findByEmail(String email) {
-        return studentRepo.findByEmail(email);
-    }
-    public Optional<Student> findById(Integer id) {
-        return studentRepo.findById(id);
+        return studentRepository.findByEmail(email);
     }
 
+
     public void deleteStudentById(Integer id) {
-        studentRepo.deleteById(id);
+        studentRepository.deleteById(id);
     }
 
     public void saveStudent(Student student) {
-        studentRepo.save(student);
+        studentRepository.save(student);
     }
 }
+
+
 
