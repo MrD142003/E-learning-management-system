@@ -33,7 +33,7 @@ public class Student {
     @Column(name = "is_active", nullable = false, columnDefinition = "boolean default true")
     boolean isActive = true;
 
-    @ManyToMany(mappedBy = "students")
+    @ManyToMany (mappedBy = "students")
     List<Subject> subjects;
 }
 

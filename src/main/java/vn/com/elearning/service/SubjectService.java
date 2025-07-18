@@ -10,10 +10,20 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+
 @FieldDefaults(level = AccessLevel.PRIVATE)
+
 public class SubjectService {
     @Autowired
     private SubjectRepository subjectRepository;
+
+    public List<Subject> findAll() {
+        return subjectRepository.findAll();
+    }
+
+    public Optional<Subject> findById(int id) {
+        return subjectRepository.findById(id);
+    }
 
     public List<Subject> getAll() {
         return subjectRepository.findAll();
@@ -30,4 +40,6 @@ public class SubjectService {
     public Optional<Subject> findById(Integer id) {
         return subjectRepository.findById(id);
     }
+
+    
 }
