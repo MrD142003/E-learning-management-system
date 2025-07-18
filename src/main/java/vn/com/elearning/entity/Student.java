@@ -34,7 +34,7 @@ public class Student {
     boolean isActive = true;
 
     @ManyToMany(mappedBy = "students")
-    List<ClassEntity> classEntities;
+    List<Subject> subjects;
 }
 
 
