@@ -1,5 +1,7 @@
 package vn.com.elearning.service;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.ResourceTransactionManager;
@@ -13,40 +15,28 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StudentService {
     @Autowired
     StudentRepository studentRepo;
-
-    public List<Student> getAllStudents() {
+    public List<Student> getAll() {
         return studentRepo.findAll();
     }
 
+    public List<Student> getByFullName(String fullName) {
 
-    public Optional<Student> getDataById (int id) {
-        return studentRepo.findById(id);
-    }
-    //not used
-    public List<Student> findByName(String fullName) {
-        return studentRepo.findByName(fullName);
-    }
-
-    public Optional<Student> findByUsername(String username) {
-        return studentRepo.findByUsername(username);
+        if (fullName == null || fullName.trim().isEmpty()) {
+            return studentRepo.findAll();
+        } else {
+            return studentRepo.findByFullNameStartingWithIgnoreCase(fullName);
+        }
     }
 
-    public Optional<Student> findByEmail(String email) {
-        return studentRepo.findByEmail(email);
-    }
     public Optional<Student> findById(Integer id) {
         return studentRepo.findById(id);
     }
 
-    public void deleteStudentById(Integer id) {
-        studentRepo.deleteById(id);
-    }
-
-    public void saveStudent(Student student) {
-        studentRepo.save(student);
-    }
 }
+
+
 

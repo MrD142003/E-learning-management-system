@@ -32,8 +32,9 @@ public class Student {
     // thiếu isActive
     @Column(name = "is_active", nullable = false, columnDefinition = "boolean default true")
     boolean isActive = true;
+
     @ManyToMany (mappedBy = "students")
     List<Subject> subjects;
-
 }
+
 
