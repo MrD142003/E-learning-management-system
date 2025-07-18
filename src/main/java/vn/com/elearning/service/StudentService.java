@@ -4,11 +4,9 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.support.ResourceTransactionManager;
 import vn.com.elearning.entity.Student;
-import vn.com.elearning.entity.Subject;
 import vn.com.elearning.repository.StudentRepository;
-import vn.com.elearning.repository.SubjectRepository;
+
 
 import java.util.ArrayList;
 import java.util.List;
