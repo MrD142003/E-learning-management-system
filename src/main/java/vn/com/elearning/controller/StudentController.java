@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import vn.com.elearning.dto.StudentCreateDTO;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.service.StudentService;
 import vn.com.elearning.dto.StudentDTO;
@@ -26,23 +27,24 @@ public class StudentController {
     public ResponseEntity<?> getAll() {
         List<Student> students = studentService.getAll();
         List<StudentDTO> studentDTOS = new ArrayList<>();
-       students.forEach(student -> {
+        students.forEach(student -> {
             StudentDTO studentDTO = new StudentDTO();
             studentDTO.setId(student.getId());
             studentDTO.setFullName(student.getFullName());
 
-           List<Subject> subjects = student.getSubjects();
-           List<String> subjectNames = new ArrayList<>();
-           if (subjects != null) {
-               subjects.forEach(subject -> {
-                   subjectNames.add(subject.getSubjectName());
-               });
-           }
-           studentDTO.setSubjectName(subjectNames);
-           studentDTOS.add(studentDTO);
-       });
-       return ResponseEntity.ok(studentDTOS);
+            List<Subject> subjects = student.getSubjects();
+            List<String> subjectNames = new ArrayList<>();
+            if (subjects != null) {
+                subjects.forEach(subject -> {
+                    subjectNames.add(subject.getSubjectName());
+                });
+            }
+            studentDTO.setSubjectName(subjectNames);
+            studentDTOS.add(studentDTO);
+        });
+        return ResponseEntity.ok(studentDTOS);
     }
+
     @GetMapping("search")
     public ResponseEntity<?> getByFullName(@RequestParam(required = false, defaultValue = "") String fullName) {
         List<Student> students = studentService.getByFullName(fullName);
@@ -68,6 +70,7 @@ public class StudentController {
         return ResponseEntity.ok(studentDTOS);
 
     }
+
     @GetMapping("{id}")
     public ResponseEntity<?> getById(@PathVariable Integer id) {
         Optional<Student> student = studentService.findById(id);
@@ -90,6 +93,30 @@ public class StudentController {
 
         return ResponseEntity.ok(studentDTO);
 
+    }
+
+    @PostMapping
+    public ResponseEntity<?> create(@RequestBody StudentCreateDTO studentCreateDTO) {
+        Student student = new Student();
+        student.setFullName(studentCreateDTO.getFullName());
+        student.setUsername(studentCreateDTO.getUsername());
+        student.setEmail(studentCreateDTO.getEmail());
+        student.setPassword(studentCreateDTO.getPassword());
+        student.setIsActive(studentCreateDTO.getIsActive());
+
+        List<Subject> subjects = new ArrayList<>();
+        if (studentCreateDTO.getSubjectId() != null) {
+            for (Integer subjectId : studentCreateDTO.getSubjectId()) {
+                Subject subject = new Subject();
+                subject.setId(subjectId);
+                subjects.add(subject);
+            }
+        }
+
+        student.setSubjects(subjects);
+
+        studentService.save(student);
+        return ResponseEntity.ok("Create student successfully");
     }
 
 }

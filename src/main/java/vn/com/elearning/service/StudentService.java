@@ -31,6 +31,9 @@ public class StudentService {
         return studentRepo.findById(id);
     }
 
+    public Student save(Student student) {
+        return studentRepo.save(student);
+    }
 }
 
 
