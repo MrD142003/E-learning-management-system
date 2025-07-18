@@ -10,7 +10,7 @@ import java.util.List;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
-    @Query("FROM Category WHERE category= :category")
-    List<Category> getByName(String category);
+    @Query("FROM Category WHERE categoryName= :categoryName")
+    List<Category> getByName(String categoryName);
 
 }

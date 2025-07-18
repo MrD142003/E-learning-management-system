@@ -19,7 +19,8 @@ public class CategoryService {
         return categoryRepo.findAll();
     }
 
-    public List<Category> getByCategoryName(String categoryName) {
+
+    public List<Category> getByName(String categoryName) {
         return categoryRepo.getByName(categoryName);
     }
 

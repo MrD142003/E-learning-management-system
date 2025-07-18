@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 @Entity
-@Table(name = "certificate")
+@Table(name = "certificates")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Certificate {

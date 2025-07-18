@@ -13,9 +13,9 @@ import java.util.List;
 public class CategoryController {
     @Autowired
     private CategoryService categoryService;
-    @PostMapping("create")
+    @PostMapping()
     public ResponseEntity<?> createCategory(@RequestBody CategoryCreateDTO categoryCreateDTO) {
-        if (categoryCreateDTO.getCategory().equals("")) {
+        if (categoryCreateDTO.getCategoryName().equals("")) {
             return new ResponseEntity<>("Ten ko duoc de trong!", HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(categoryCreateDTO, HttpStatus.CREATED);
@@ -27,13 +27,13 @@ public class CategoryController {
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 
-    @GetMapping()
+    @GetMapping("search")
     public ResponseEntity<?> getByName(@RequestParam(required = false, defaultValue = "") String category) {
         List<Category> categories;
         if (category.isEmpty()) {
             categories = categoryService.getAll();
         } else {
-            categories = categoryService.getByCategoryName(category);
+            categories = categoryService.getByName(category);
         }
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }

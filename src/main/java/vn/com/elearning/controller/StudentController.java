@@ -43,7 +43,7 @@ public class StudentController {
        });
        return ResponseEntity.ok(studentDTOS);
     }
-    @GetMapping()
+    @GetMapping("search")
     public ResponseEntity<?> getByFullName(@RequestParam(required = false, defaultValue = "") String fullName) {
         List<Student> students = studentService.getByFullName(fullName);
         if (students.isEmpty()) {

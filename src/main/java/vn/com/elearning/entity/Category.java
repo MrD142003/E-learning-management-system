@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 @Entity
-@Table(name = "category")
+@Table(name = "categories")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Category {
@@ -16,7 +16,7 @@ public class Category {
     int id;
 
     @Column(name= "category_name", unique = true, nullable = false, columnDefinition = "VARCHAR(100)")
-    String category;
+    String categoryName;
 
 }
 

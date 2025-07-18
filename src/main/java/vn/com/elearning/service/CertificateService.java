@@ -19,5 +19,4 @@ public class CertificateService {
         return certificateRepo.getByName(certificateName);
     }
 
-
 }

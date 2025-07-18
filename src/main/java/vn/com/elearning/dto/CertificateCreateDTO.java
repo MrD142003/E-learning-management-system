@@ -7,6 +7,7 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CertificateCreateDTO {
 
-    String certificate;
+    String certificateName;
+
 
 }

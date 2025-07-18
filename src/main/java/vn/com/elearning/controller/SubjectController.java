@@ -45,7 +45,7 @@ public class SubjectController {
        });
         return ResponseEntity.ok(subjectDTOS);
     }
-    @GetMapping("getBySubjectName")
+    @GetMapping("search")
     public ResponseEntity<?> getBySubjectName(@RequestParam(required = false, defaultValue = "") String subjectName) {
         List<Subject> subjects = subjectService.getBySubjectName(subjectName);
         if (subjects.isEmpty()) {
@@ -71,7 +71,7 @@ public class SubjectController {
         return ResponseEntity.ok(subjectDTOS);
 
     }
-    @GetMapping("getById/{id}")
+    @GetMapping("{id}")
     public ResponseEntity<?> getById(@PathVariable Integer id) {
         Optional<Subject> subject = subjectService.findById(id);
         if (subject.isEmpty()) {
