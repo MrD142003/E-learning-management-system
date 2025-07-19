@@ -4,10 +4,14 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.Data;
+import lombok.experimental.FieldDefaults;
+
 import java.util.List;
 
 @Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StudentCreateDTO {
 
     int id;
@@ -25,12 +29,11 @@ public class StudentCreateDTO {
 
     @NotBlank(message = "Password is required!")
     @Size(min = 6, max = 20, message = "Password must be 6-20 characters")
-    private String password;
+    String password;
 
     @NotNull(message = "IsActive must be true or false")
-    private Boolean isActive;
+    Boolean isActive;
 
-
-    List<String> subjectName;
+    List<Integer> subjectId;
 
 }
