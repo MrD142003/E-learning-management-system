@@ -34,6 +34,18 @@ public class StudentService {
     public Student save(Student student) {
         return studentRepo.save(student);
     }
+
+    public boolean update(Student student) {
+        studentRepo.save(student);
+        return true;
+    }
+    public boolean existsByEmail(String email) {return studentRepo.existsByEmail(email); }
+
+    public boolean delete(Student student) {
+        studentRepo.delete(student);
+        return true;
+    }
+
 }
 
 

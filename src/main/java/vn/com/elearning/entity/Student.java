@@ -20,7 +20,7 @@ public class Student {
     String username;
 
     // thiếu column definition
-    @Column(name = "password" , nullable = false)
+    @Column(name = "password" , nullable = false, columnDefinition = "varchar(100)")
     String password;
 
     @Column(name = "email", unique = true ,nullable = false, columnDefinition = "varchar(100)")
