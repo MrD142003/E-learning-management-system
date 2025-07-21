@@ -16,4 +16,7 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
     List<Student> findByFullName(@Param("fullName") String fullName);
 
     List<Student> findByFullNameStartingWithIgnoreCase(String fullName);
+
+
+    boolean existsByEmail(String email);
 }
