@@ -6,8 +6,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import vn.com.elearning.dto.StudentDTO;
+import vn.com.elearning.dto.SubjectDTO;
+import vn.com.elearning.dto.SubjectGetDTO;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.entity.Subject;
+import vn.com.elearning.service.StudentService;
 import vn.com.elearning.service.SubjectService;
 
 import java.util.ArrayList;
@@ -21,6 +24,8 @@ public class StudentSubjectController {
 
     @Autowired
     SubjectService subjectService;
+    @Autowired
+    private StudentService studentService;
 
     @GetMapping("student/{subjectId}")
     public ResponseEntity<?> getListStudentBySubjectId (@PathVariable int subjectId) {
@@ -50,5 +55,27 @@ public class StudentSubjectController {
         });
         log.info("List of the student : {}", returnList);
         return new ResponseEntity<>(returnList, HttpStatus.OK);
+    }
+
+    @GetMapping("subject/{studentId}")
+    public ResponseEntity<?> getSubjectByStudentId(@RequestParam int studentId) {
+        log.info("Get Subject by Student ID Method");
+        Optional<Student> optionalStudent = studentService.findById(studentId);
+        List<Subject> subjects = new ArrayList<>();
+        if (optionalStudent.isEmpty()) {
+            log.error("Student Id not exist");
+            return new ResponseEntity<>("Student Id not exist", HttpStatus.NOT_FOUND);
+        }
+        Student student = optionalStudent.get();
+        List<SubjectGetDTO> subjectGetDTOS = new ArrayList<>();
+        subjects = student.getSubjects();
+
+        subjects.forEach(subject -> {
+            SubjectGetDTO subjectGetDTO = new SubjectGetDTO();
+            subjectGetDTO.setSubjectName(subject.getSubjectName());
+            subjectGetDTOS.add(subjectGetDTO);
+        });
+        log.info("List of the subject : {}", subjectGetDTOS);
+        return new ResponseEntity<>(subjectGetDTOS, HttpStatus.OK);
     }
 }
