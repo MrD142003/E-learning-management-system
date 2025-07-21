@@ -162,6 +162,7 @@ public class StudentController {
         log.info("Create new student, username = " + studentCreateDTO.getUsername());
         return ResponseEntity.ok("Create student successfully");
     }
+
     @PutMapping("{id}")
     public ResponseEntity<?> update(@Valid @PathVariable Integer id,
                                     @RequestBody StudentUpdateDTO studentUpdateDTO) {
@@ -212,6 +213,24 @@ public class StudentController {
         studentService.update(student);
         log.info("Update student, id = {}", id);
         return ResponseEntity.ok("Update student successfully");
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<?> delete(@PathVariable Integer id) {
+        log.info("Delete student with id = " + id);
+        Optional<Student> studentOptional = studentService.findById(id);
+        if (studentOptional.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student not found");
+        }
+        Student student = studentOptional.get();
+        if (student.getSubjects() != null) {
+            student.getSubjects().forEach(subject ->
+                    subject.getStudents().remove(student));
+            student.setSubjects(null);
+        }
+        studentService.delete(student);
+        log.info("Deleted student, id = ", id);
+        return ResponseEntity.ok("Delete student successfully");
     }
 
 }

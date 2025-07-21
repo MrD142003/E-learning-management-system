@@ -40,6 +40,12 @@ public class StudentService {
         return true;
     }
     public boolean existsByEmail(String email) {return studentRepo.existsByEmail(email); }
+
+    public boolean delete(Student student) {
+        studentRepo.delete(student);
+        return true;
+    }
+
 }
 
 
