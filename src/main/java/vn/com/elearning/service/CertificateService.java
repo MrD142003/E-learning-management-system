@@ -9,14 +9,21 @@ import java.util.List;
 @Service
 public class CertificateService {
     @Autowired
-    private CertificateRepository certificateRepo;
+    CertificateRepository certificateRepo;
 
     public List<Certificate> getAll() {
         return certificateRepo.findAll();
     }
 
     public List<Certificate> getByName(String certificateName) {
-        return certificateRepo.getByName(certificateName);
+        return certificateRepo.searchByCertificateName(certificateName);
     }
 
+    public boolean existsByCertificateName(String certificateName){
+        return certificateRepo.existsByCertificateName(certificateName);
+    }
+    public boolean save(Certificate certificate) {
+        certificateRepo.save(certificate);
+        return true;
+    }
 }

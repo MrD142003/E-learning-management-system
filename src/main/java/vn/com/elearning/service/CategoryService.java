@@ -19,9 +19,16 @@ public class CategoryService {
         return categoryRepo.findAll();
     }
 
-
     public List<Category> getByName(String categoryName) {
-        return categoryRepo.getByName(categoryName);
+        return categoryRepo.searchByCategoryName(categoryName);
     }
 
+    public boolean existsByCategoryName(String categoryName){
+        return categoryRepo.existsByCategoryName(categoryName);
+    }
+
+    public boolean save(Category category) {
+        categoryRepo.save(category);
+        return true;
+    }
 }
