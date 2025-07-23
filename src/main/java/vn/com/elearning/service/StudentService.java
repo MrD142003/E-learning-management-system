@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.repository.StudentRepository;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -14,24 +15,24 @@ import java.util.Optional;
 public class StudentService {
     @Autowired
     StudentRepository studentRepo;
+
     public List<Student> getAll() {
+
         return studentRepo.findAll();
     }
 
     public List<Student> getByFullName(String fullName) {
 
-        if (fullName == null || fullName.trim().isEmpty()) {
-            return studentRepo.findAll();
-        } else {
-            return studentRepo.findByFullNameStartingWithIgnoreCase(fullName);
-        }
+        return studentRepo.findByFullName(fullName);
     }
 
     public Optional<Student> findById(Integer id) {
+
         return studentRepo.findById(id);
     }
 
     public Student save(Student student) {
+
         return studentRepo.save(student);
     }
 
