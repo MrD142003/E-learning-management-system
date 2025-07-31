@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>vn.com</groupId>
-    <artifactId>CoachingTask</artifactId>
+    <artifactId>coaching_dev_proj2b_e_learning_thymeleaf</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>CoachingTask</name>
     <description>CoachingTask</description>
