@@ -1,9 +1,13 @@
 package vn.com.elearning.service;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import vn.com.elearning.dto.StudentDTO;
 import vn.com.elearning.entity.Student;
 import vn.com.elearning.repository.StudentRepository;
 
@@ -11,19 +15,58 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StudentService {
-    @Autowired
+
     StudentRepository studentRepo;
+    ModelMapper modelMapper;
 
-    public List<Student> getAll() {
+    public Page<StudentDTO> getAll(Pageable pageable) {
+        return studentRepo.findAll(pageable)
+                .map(student -> {
+                    StudentDTO dto = modelMapper.map(student, StudentDTO.class);
 
-        return studentRepo.findAll();
+                    if (student.getSubjects() != null) {
+                        List<String> subjectNames = student.getSubjects().stream()
+                                .map(s -> s.getSubjectName())
+                                .toList();
+                        dto.setSubjectName(subjectNames);
+                    }
+
+                    return dto;
+                });
     }
 
-    public List<Student> getByFullName(String fullName) {
+    public Page<StudentDTO> findByFullName(String fullName, Pageable pageable) {
+        return studentRepo.findByFullName(fullName, pageable)
+                .map(student -> {
+                    StudentDTO dto = modelMapper.map(student, StudentDTO.class);
 
-        return studentRepo.findByFullName(fullName);
+                    if (student.getSubjects() != null) {
+                        List<String> subjectNames = student.getSubjects().stream()
+                                .map(s -> s.getSubjectName())
+                                .toList();
+                        dto.setSubjectName(subjectNames);
+                    }
+
+                    return dto;
+                });
+    }
+
+    public Optional<StudentDTO> findByIdStudent(Integer id) {
+        return studentRepo.findById(id).map(student -> {
+            StudentDTO dto = modelMapper.map(student, StudentDTO.class);
+
+            if (student.getSubjects() != null) {
+                List<String> subjectNames = student.getSubjects().stream()
+                        .map(s -> s.getSubjectName())
+                        .toList();
+                dto.setSubjectName(subjectNames);
+            }
+
+            return dto;
+        });
     }
 
     public Optional<Student> findById(Integer id) {

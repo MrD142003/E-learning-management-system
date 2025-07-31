@@ -1,5 +1,6 @@
 package vn.com.elearning.config;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Configuration;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -12,6 +13,11 @@ import java.util.List;
 
 @Configuration
 public class AppConfig {
+
+    @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
+    }
     @Bean
     public OpenAPI openAPI() {
         Server prodServer = new Server();
