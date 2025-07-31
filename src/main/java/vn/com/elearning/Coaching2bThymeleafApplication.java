@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CoachingTaskApplication {
+public class Coaching2bThymeleafApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(CoachingTaskApplication.class, args);
+        SpringApplication.run(Coaching2bThymeleafApplication.class, args);
     }
 
 }
