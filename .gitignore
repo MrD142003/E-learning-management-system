@@ -31,5 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### My config ###
 app.log
 .idea/
