@@ -1,5 +1,7 @@
 package vn.com.elearning.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,8 +13,8 @@ import java.util.List;
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Integer> {
 
-    @Query("FROM Student s WHERE LOWER(s.fullName) LIKE LOWER(CONCAT('%', :fullName, '%'))")
-    List<Student> findByFullName(@Param("fullName") String fullName);
+    @Query("FROM Student s WHERE s.fullName LIKE CONCAT('%', :fullName, '%')")
+    Page<Student> findByFullName(@Param("fullName") String fullName, Pageable pageable);
 
     boolean existsByEmail(String email);
 }
