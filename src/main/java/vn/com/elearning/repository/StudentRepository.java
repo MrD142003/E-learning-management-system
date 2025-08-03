@@ -16,5 +16,11 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
     @Query("FROM Student s WHERE s.fullName LIKE CONCAT('%', :fullName, '%')")
     Page<Student> findByFullName(@Param("fullName") String fullName, Pageable pageable);
 
+    boolean existsByUsername(String username);
+
+    boolean existsByUsernameAndIdNot(String username, int id);
+
     boolean existsByEmail(String email);
+
+    boolean existsByEmailAndIdNot(String email, int id);
 }

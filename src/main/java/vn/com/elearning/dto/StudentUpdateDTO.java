@@ -24,8 +24,8 @@ public class StudentUpdateDTO {
     String password;
 
     @NotNull(message = "IsActive must be true or false")
-    Boolean isActive;
+    Boolean isActive = false;
 
-    List<Integer> subjectId;
+    List<Integer> subjectIds;
 
 }

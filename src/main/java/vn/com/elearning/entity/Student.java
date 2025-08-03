@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -34,7 +35,7 @@ public class Student {
     Boolean isActive = true;
 
     @ManyToMany (mappedBy = "students")
-    List<Subject> subjects;
+    List<Subject> subjects = new ArrayList<>();
 }
 
 

@@ -27,9 +27,8 @@ public class StudentCreateDTO {
     @Size(min = 6, max = 100, message = "Password must be 6-100 characters")
     String password;
 
-    @NotNull(message = "IsActive must be true or false")
-    Boolean isActive;
+    Boolean isActive = false;
 
-    List<Integer> subjectId;
+    List<Integer> subjectIds;
 
 }
