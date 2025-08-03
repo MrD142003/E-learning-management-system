@@ -9,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import vn.com.elearning.dto.StudentDTO;
 import vn.com.elearning.entity.Student;
+import vn.com.elearning.entity.Subject;
 import vn.com.elearning.repository.StudentRepository;
 
 import java.util.List;
@@ -68,6 +69,11 @@ public class StudentService {
             return dto;
         });
     }
+
+    public List<Student> findAll() {
+        return studentRepo.findAll();
+    }
+
 
     public Optional<Student> findById(Integer id) {
 
