@@ -121,10 +121,17 @@ public class SubjectService {
     }
 
     public boolean existsBySubjectNameAndIdNot(String subjectName, Integer id) {
+
         return subjectRepo.existsBySubjectNameAndIdNot(subjectName, id);
     }
 
+    public List<Subject> findAll() {
+
+        return subjectRepo.findAll();
+    }
+
     public Optional<Subject> findById(int id) {
+
         return subjectRepo.findById(id);
     }
 
