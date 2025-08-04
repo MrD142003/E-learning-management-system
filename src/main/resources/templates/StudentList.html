@@ -43,7 +43,7 @@
             <td th:text="${student.isActive ? 'Đang học' : 'Ngừng học'}">Trạng thái</td>
             <td th:text="${#strings.listJoin(student.subjectName, ', ')}">Toán, Lý</td>
             <td class="text-nowrap">
-                <a class="btn btn-sm btn-primary me-1" th:href="@{'/student-edit/' + ${student.id}}">Update</a>
+                <a class="btn btn-sm btn-primary me-1" th:href="@{'/student-edit/' + ${student.id}}">Edit</a>
                 <a class="btn btn-sm btn-danger"
                    th:href="@{'/student-delete/' + ${student.id}}"
                    onclick="return confirm('Bạn có chắc muốn xoá sinh viên này?');">Delete</a>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật sinh viên</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4">Cập nhật Sinh Viên</h2>
+
+    <form th:action="@{'/student-edit/' + ${studentUpdateDTO.id}}" th:object="${studentUpdateDTO}" method="post">
+        <input type="hidden" name="id" th:value="${studentUpdateDTO.id}" />
+
+    <!-- Hiển thị lỗi chung -->
+        <div th:if="${#fields.hasErrors()}" class="alert alert-danger">
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <div class="mb-3">
+            <label for="fullName" class="form-label">Họ và tên</label>
+            <input type="text" class="form-control" id="fullName" name="fullName" th:value="${studentUpdateDTO.fullName}">
+            <div class="text-danger" th:if="${#fields.hasErrors('fullName')}" th:errors="${studentUpdateDTO.fullName}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" th:value="${studentUpdateDTO.username}">
+            <div class="text-danger" th:if="${#fields.hasErrors('username')}" th:errors="${studentUpdateDTO.username}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" th:value="${studentUpdateDTO.email}">
+            <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="${studentUpdateDTO.email}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" th:value="${studentUpdateDTO.password}">
+            <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="${studentUpdateDTO.password}"></div>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="isActive" name="isActive"
+                   th:checked="${studentUpdateDTO.isActive} ? true : false">
+            <label class="form-check-label" for="isActive">Đang học</label>
+        </div>
+
+        <!-- Chọn môn học -->
+        <div class="mb-3">
+            <label class="form-label">Chọn môn học</label>
+            <input type="hidden" name="subjectIds" value=""/>
+            <div class="form-check" th:each="subject : ${subjects}">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="subjectIds"
+                       th:id="'subject-' + ${subject.id}"
+                       th:value="${subject.id}"
+                       th:checked="${studentUpdateDTO.subjectIds != null and studentUpdateDTO.subjectIds.contains(subject.id)}">
+                <label class="form-check-label"
+                       th:for="'subject-' + ${subject.id}"
+                       th:text="${subject.subjectName}"></label>
+            </div>
+            <div class="text-danger" th:if="${#fields.hasErrors('subjectIds')}" th:errors="${subject.subjectIds}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a th:href="@{/student-list}" class="btn btn-secondary">Huỷ</a>
+    </form>
+</div>
+</body>
+</html>
