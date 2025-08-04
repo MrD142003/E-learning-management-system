@@ -78,6 +78,7 @@ public class StudentService {
     }
 
     public List<Student> findAll() {
+
         return studentRepo.findAll();
     }
 
@@ -144,13 +145,25 @@ public class StudentService {
         return true;
     }
 
-    public boolean existsByEmail(String email) {return studentRepo.existsByEmail(email); }
+    public boolean existsByEmail(String email) {
 
-    public boolean existsByEmailAndIdNot(String email, int id) {return studentRepo.existsByEmailAndIdNot(email, id);}
+        return studentRepo.existsByEmail(email);
+    }
 
-    public boolean existsByUsername(String username) {return studentRepo.existsByUsername(username);}
+    public boolean existsByEmailAndIdNot(String email, int id) {
 
-    public boolean existsByUsernameAndIdNot(String username, int id) {return studentRepo.existsByUsernameAndIdNot(username, id);}
+        return studentRepo.existsByEmailAndIdNot(email, id);
+    }
+
+    public boolean existsByUsername(String username) {
+
+        return studentRepo.existsByUsername(username);
+    }
+
+    public boolean existsByUsernameAndIdNot(String username, int id) {
+
+        return studentRepo.existsByUsernameAndIdNot(username, id);
+    }
 
 
 
