@@ -5,22 +5,31 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
+
 @Entity
-@Table(name="lessons")
+@Table(name = "courses")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Lessons {
+public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;
 
-    @Column(nullable = false, length = 100, unique = true)
-    String course;
+    @Column(unique = true, length = 100, nullable = false)
+    String name;
+
     @Column(columnDefinition = "int unsigned")
     int time;
-    String description;
+
+    @Column(name = "is_deleted")
+    Boolean isDeleted;
+
+    @OneToMany(mappedBy = "course")
+    List<Lesson> lessons;
 
     @ManyToOne
-    @JoinColumn(name = "course_id")
-    Courses courses;
+    @JoinColumn(name = "category_id")
+    Category category;
+
 }
