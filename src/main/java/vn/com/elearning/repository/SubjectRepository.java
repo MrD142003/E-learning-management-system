@@ -1,28 +1,21 @@
 package vn.com.elearning.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import vn.com.elearning.entity.Subject;
-import java.util.List;
-import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import vn.com.elearning.entity.Student;
 
 
 @Repository
 public interface SubjectRepository extends JpaRepository<Subject, Integer> {
-    @Query("FROM Subject WHERE subjectName= :subjectName")
 
-    List<Subject> getBySubjectName(String subjectName);
+    @Query("FROM Subject s WHERE s.subjectName LIKE CONCAT('%', :subjectName, '%')")
+    Page<Subject> findBySubjectName(@Param("subjectName") String subjectName, Pageable pageable);
 
-    List<Subject> findBySubjectNameStartingWithIgnoreCase(String subjectName);
+    boolean existsBySubjectNameAndIdNot(String subjectName, Integer id);
 
-    @Query("FROM Subject s WHERE LOWER(s.subjectName) LIKE LOWER(CONCAT(:subjectName, '%'))")
-    List<Student> findBySubjectName(@Param("subjectName") String subjectName);
-
-    public List<Subject> findAll();
-
-    public Optional<Subject> findById(int id);
 
 }

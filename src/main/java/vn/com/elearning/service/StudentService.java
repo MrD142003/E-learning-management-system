@@ -77,6 +77,11 @@ public class StudentService {
         });
     }
 
+    public List<Student> findAll() {
+        return studentRepo.findAll();
+    }
+
+
     public Optional<Student> findById(Integer id) {
 
         return studentRepo.findById(id);
